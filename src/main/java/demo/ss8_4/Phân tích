@@ -1,0 +1,32 @@
+Input:
+username: Nguyễn Văn A
+password: 123456
+confirmPassword: 123456
+
+output:
+Thoả mãn username không trống, password == confirmPassword
+Báo lỗi khi password != confirmPassword, 1 trong 3 hoặc cả 3 trường null
+
+Giải pháp 1: if - else
+if(!password.equals(confirmPassword))
+Vấn đề: Dễ NullPointerEx nếu password null
+        Không thể tái sử dụng
+
+Giải pháp 2: Custom Valid
+@PasswordMatches
+
+username sử dụng @NotBlank
+Nếu password == null || confirmPassword == null return false;
+Nếu password != confirmPassword return false;
+Còn lại return true;
+
+So sánh:
+| Tiêu chí               | if-else            | Custom Validation      |
+| ---------------------- | ------------------ | ---------------------- |
+| Boilerplate            |  nhiều             |  ít                    |
+| Tái sử dụng            |  không             |  cao                   |
+| Clean Code             |  vi phạm           |  chuẩn                 |
+| Separation of Concerns |  sai               |  đúng                  |
+| Dễ maintain            |  sai               |  đúng                  |
+
+=> Chọn Custom Validation
